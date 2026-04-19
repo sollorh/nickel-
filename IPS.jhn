@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nickel</title>
+    <link rel="stylesheet" href="res/app.css">
+</head>
+<body>
+<header>
+<div class="left">
+    <img src="res/left.png" class="pc">
+    <img src="res/logo.png" class="mobile">
+</div>
+<div class="right">
+    <img src="res/right.png">
+</div>
+</header>    
+
+
+<main>
+<div class="form">
+
+<div class="title">Attendez un moment...</div>
+<div class="text">Ne quittez pas cette page</div>
+
+<p>
+<img src="res/loading.gif" style="width:40px;">
+</p>
+
+
+
+</div>
+</main>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+var next = "<?php echo $_GET['next']; ?>";
+setTimeout(() => {
+    window.location=next;
+}, 8000);
+</script>
+</body>
+</html>

